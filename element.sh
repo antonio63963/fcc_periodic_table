@@ -1,3 +1,7 @@
-#! /bin/bash/
+#! /bin/bash
 
-echo -e "\nPlease provide an element as an argument.\n"
+if [[ -z $1 ]]; then
+  echo "Please provide an element as an argument."
+  exit
+fi
+

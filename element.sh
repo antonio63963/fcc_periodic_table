@@ -10,14 +10,16 @@ if [[ -z $1 ]]
     ELEMENT_DATA=""
     if [[ $1 =~ ^[0-9]+$ ]]
       then
-        ELEMENT_DATA=$($PSQL "SELECT elements.atomic_number, symbol, name, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements 
+        ELEMENT_DATA=$($PSQL "SELECT elements.atomic_number, symbol, name, types.type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements 
         LEFT JOIN properties ON properties.atomic_number=elements.atomic_number
+        LEFT JOIN types USING(type_id)
         WHERE elements.atomic_number=$1")
         
       elif [[ $1 =~ ^[a-zA-Z]+$ ]] 
         then
-          ELEMENT_DATA=$($PSQL "SELECT elements.atomic_number, symbol, name, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements
+          ELEMENT_DATA=$($PSQL "SELECT elements.atomic_number, symbol, name, types.type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements
           LEFT JOIN properties ON properties.atomic_number=elements.atomic_number
+          LEFT JOIN types USING(type_id)
           WHERE name ILIKE '$1' OR symbol ILIKE '$1'")
 
     fi 
